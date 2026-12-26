@@ -2,7 +2,7 @@
 
 Credit risk analysis and strategy built on the LendingClub loan dataset.
 
-**[Read the full business report](https://claude.ai/artifact/AHNNSnJkcNLyyvvoyozjZL)** — scorecard performance, approval-cutoff strategy, risk-based pricing, and loan-amount guidance, written up for a non-technical audience. *The report describes the earlier 22-feature scorecard, which included loan term. Its figures differ from those below.*
+**[Read the full business report](https://claude.ai/artifact/AHNNSnJkcNLyyvvoyozjZL)** — scorecard performance, approval-cutoff strategy, risk-based pricing, and loan-amount guidance, written up for a non-technical audience.
 
 ## Data
 
