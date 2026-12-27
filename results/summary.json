@@ -1,0 +1,1186 @@
+{
+ "points": [
+  {
+   "feature": "loan_to_income",
+   "band": "(-inf, 0.08]",
+   "low": null,
+   "high": 0.08,
+   "points": 75.3208,
+   "share": 0.103,
+   "default_rate": 0.1155
+  },
+  {
+   "feature": "loan_to_income",
+   "band": "(0.08, 0.114]",
+   "low": 0.08,
+   "high": 0.114,
+   "points": 71.5381,
+   "share": 0.097,
+   "default_rate": 0.1291
+  },
+  {
+   "feature": "loan_to_income",
+   "band": "(0.114, 0.145]",
+   "low": 0.114,
+   "high": 0.145,
+   "points": 69.2625,
+   "share": 0.1001,
+   "default_rate": 0.1378
+  },
+  {
+   "feature": "loan_to_income",
+   "band": "(0.145, 0.174]",
+   "low": 0.145,
+   "high": 0.174,
+   "points": 66.407,
+   "share": 0.0999,
+   "default_rate": 0.1495
+  },
+  {
+   "feature": "loan_to_income",
+   "band": "(0.174, 0.203]",
+   "low": 0.174,
+   "high": 0.203,
+   "points": 62.9291,
+   "share": 0.1001,
+   "default_rate": 0.1649
+  },
+  {
+   "feature": "loan_to_income",
+   "band": "(0.203, 0.238]",
+   "low": 0.203,
+   "high": 0.238,
+   "points": 60.0439,
+   "share": 0.0999,
+   "default_rate": 0.1786
+  },
+  {
+   "feature": "loan_to_income",
+   "band": "(0.238, 0.274]",
+   "low": 0.238,
+   "high": 0.274,
+   "points": 56.1127,
+   "share": 0.1,
+   "default_rate": 0.1986
+  },
+  {
+   "feature": "loan_to_income",
+   "band": "(0.274, 0.32]",
+   "low": 0.274,
+   "high": 0.32,
+   "points": 50.7214,
+   "share": 0.1,
+   "default_rate": 0.2288
+  },
+  {
+   "feature": "loan_to_income",
+   "band": "(0.32, 0.377]",
+   "low": 0.32,
+   "high": 0.377,
+   "points": 46.1842,
+   "share": 0.1,
+   "default_rate": 0.2566
+  },
+  {
+   "feature": "loan_to_income",
+   "band": "(0.377, inf]",
+   "low": 0.377,
+   "high": null,
+   "points": 42.125,
+   "share": 0.1,
+   "default_rate": 0.2832
+  },
+  {
+   "feature": "fico_percentile",
+   "band": "(-inf, 0.0644]",
+   "low": null,
+   "high": 0.0644,
+   "points": 51.4963,
+   "share": 0.1003,
+   "default_rate": 0.2444
+  },
+  {
+   "feature": "fico_percentile",
+   "band": "(0.0644, 0.151]",
+   "low": 0.0644,
+   "high": 0.151,
+   "points": 53.192,
+   "share": 0.0999,
+   "default_rate": 0.2296
+  },
+  {
+   "feature": "fico_percentile",
+   "band": "(0.151, 0.258]",
+   "low": 0.151,
+   "high": 0.258,
+   "points": 54.4487,
+   "share": 0.0998,
+   "default_rate": 0.219
+  },
+  {
+   "feature": "fico_percentile",
+   "band": "(0.258, 0.365]",
+   "low": 0.258,
+   "high": 0.365,
+   "points": 55.0708,
+   "share": 0.1033,
+   "default_rate": 0.2138
+  },
+  {
+   "feature": "fico_percentile",
+   "band": "(0.365, 0.458]",
+   "low": 0.365,
+   "high": 0.458,
+   "points": 56.0441,
+   "share": 0.0979,
+   "default_rate": 0.206
+  },
+  {
+   "feature": "fico_percentile",
+   "band": "(0.458, 0.566]",
+   "low": 0.458,
+   "high": 0.566,
+   "points": 58.7946,
+   "share": 0.1,
+   "default_rate": 0.185
+  },
+  {
+   "feature": "fico_percentile",
+   "band": "(0.566, 0.667]",
+   "low": 0.566,
+   "high": 0.667,
+   "points": 60.0787,
+   "share": 0.0992,
+   "default_rate": 0.1758
+  },
+  {
+   "feature": "fico_percentile",
+   "band": "(0.667, 0.783]",
+   "low": 0.667,
+   "high": 0.783,
+   "points": 63.7092,
+   "share": 0.1,
+   "default_rate": 0.1517
+  },
+  {
+   "feature": "fico_percentile",
+   "band": "(0.783, 0.891]",
+   "low": 0.783,
+   "high": 0.891,
+   "points": 67.6485,
+   "share": 0.0998,
+   "default_rate": 0.1287
+  },
+  {
+   "feature": "fico_percentile",
+   "band": "(0.891, inf]",
+   "low": 0.891,
+   "high": null,
+   "points": 76.6284,
+   "share": 0.0998,
+   "default_rate": 0.0872
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "band": "(-inf, 1.0]",
+   "low": null,
+   "high": 1.0,
+   "points": 67.1266,
+   "share": 0.1338,
+   "default_rate": 0.1267
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "band": "(1.0, 2.0]",
+   "low": 1.0,
+   "high": 2.0,
+   "points": 64.1853,
+   "share": 0.1292,
+   "default_rate": 0.1453
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "band": "(2.0, 3.0]",
+   "low": 2.0,
+   "high": 3.0,
+   "points": 61.3896,
+   "share": 0.1435,
+   "default_rate": 0.165
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "band": "(3.0, 4.0]",
+   "low": 3.0,
+   "high": 4.0,
+   "points": 59.1182,
+   "share": 0.135,
+   "default_rate": 0.1825
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "band": "(4.0, 5.0]",
+   "low": 4.0,
+   "high": 5.0,
+   "points": 57.2758,
+   "share": 0.1143,
+   "default_rate": 0.1978
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "band": "(5.0, 6.0]",
+   "low": 5.0,
+   "high": 6.0,
+   "points": 55.4695,
+   "share": 0.089,
+   "default_rate": 0.2136
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "band": "(6.0, 7.0]",
+   "low": 6.0,
+   "high": 7.0,
+   "points": 53.8383,
+   "share": 0.0651,
+   "default_rate": 0.2288
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "band": "(7.0, 8.0]",
+   "low": 7.0,
+   "high": 8.0,
+   "points": 52.139,
+   "share": 0.0453,
+   "default_rate": 0.2453
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "band": "(8.0, inf]",
+   "low": 8.0,
+   "high": null,
+   "points": 49.1082,
+   "share": 0.0876,
+   "default_rate": 0.2768
+  },
+  {
+   "feature": "acc_open_past_24mths",
+   "band": "Missing",
+   "low": null,
+   "high": null,
+   "points": 64.1267,
+   "share": 0.0572,
+   "default_rate": 0.1456
+  },
+  {
+   "feature": "dti",
+   "band": "(-inf, 7.35]",
+   "low": null,
+   "high": 7.35,
+   "points": 64.3248,
+   "share": 0.1002,
+   "default_rate": 0.1292
+  },
+  {
+   "feature": "dti",
+   "band": "(7.35, 10.49]",
+   "low": 7.35,
+   "high": 10.49,
+   "points": 63.0579,
+   "share": 0.0999,
+   "default_rate": 0.1407
+  },
+  {
+   "feature": "dti",
+   "band": "(10.49, 12.97]",
+   "low": 10.49,
+   "high": 12.97,
+   "points": 62.1272,
+   "share": 0.1,
+   "default_rate": 0.1496
+  },
+  {
+   "feature": "dti",
+   "band": "(12.97, 15.24]",
+   "low": 12.97,
+   "high": 15.24,
+   "points": 61.1058,
+   "share": 0.1002,
+   "default_rate": 0.16
+  },
+  {
+   "feature": "dti",
+   "band": "(15.24, 17.49]",
+   "low": 15.24,
+   "high": 17.49,
+   "points": 59.9273,
+   "share": 0.1001,
+   "default_rate": 0.1726
+  },
+  {
+   "feature": "dti",
+   "band": "(17.49, 19.79]",
+   "low": 17.49,
+   "high": 19.79,
+   "points": 59.0079,
+   "share": 0.0997,
+   "default_rate": 0.183
+  },
+  {
+   "feature": "dti",
+   "band": "(19.79, 22.34]",
+   "low": 19.79,
+   "high": 22.34,
+   "points": 57.8809,
+   "share": 0.1002,
+   "default_rate": 0.1964
+  },
+  {
+   "feature": "dti",
+   "band": "(22.34, 25.31]",
+   "low": 22.34,
+   "high": 25.31,
+   "points": 56.8289,
+   "share": 0.0998,
+   "default_rate": 0.2096
+  },
+  {
+   "feature": "dti",
+   "band": "(25.31, 29.34]",
+   "low": 25.31,
+   "high": 29.34,
+   "points": 55.3536,
+   "share": 0.1001,
+   "default_rate": 0.2292
+  },
+  {
+   "feature": "dti",
+   "band": "(29.34, inf]",
+   "low": 29.34,
+   "high": null,
+   "points": 52.393,
+   "share": 0.0999,
+   "default_rate": 0.2722
+  },
+  {
+   "feature": "num_tl_op_past_12m",
+   "band": "(-inf, 1.0]",
+   "low": null,
+   "high": 1.0,
+   "points": 61.3044,
+   "share": 0.3956,
+   "default_rate": 0.1514
+  },
+  {
+   "feature": "num_tl_op_past_12m",
+   "band": "(1.0, 2.0]",
+   "low": 1.0,
+   "high": 2.0,
+   "points": 58.7135,
+   "share": 0.2126,
+   "default_rate": 0.187
+  },
+  {
+   "feature": "num_tl_op_past_12m",
+   "band": "(2.0, 3.0]",
+   "low": 2.0,
+   "high": 3.0,
+   "points": 57.0264,
+   "share": 0.1514,
+   "default_rate": 0.2135
+  },
+  {
+   "feature": "num_tl_op_past_12m",
+   "band": "(3.0, 4.0]",
+   "low": 3.0,
+   "high": 4.0,
+   "points": 55.6805,
+   "share": 0.086,
+   "default_rate": 0.2365
+  },
+  {
+   "feature": "num_tl_op_past_12m",
+   "band": "(4.0, inf]",
+   "low": 4.0,
+   "high": null,
+   "points": 54.0329,
+   "share": 0.0726,
+   "default_rate": 0.2669
+  },
+  {
+   "feature": "num_tl_op_past_12m",
+   "band": "Missing",
+   "low": null,
+   "high": null,
+   "points": 61.1957,
+   "share": 0.0817,
+   "default_rate": 0.1528
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "(-inf, 300.0]",
+   "low": null,
+   "high": 300.0,
+   "points": 53.8402,
+   "share": 0.0938,
+   "default_rate": 0.2357
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "(300.0, 850.0]",
+   "low": 300.0,
+   "high": 850.0,
+   "points": 55.4615,
+   "share": 0.093,
+   "default_rate": 0.2182
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "(850.0, 1614.0]",
+   "low": 850.0,
+   "high": 1614.0,
+   "points": 56.2633,
+   "share": 0.0934,
+   "default_rate": 0.2099
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "(1614.0, 2607.0]",
+   "low": 1614.0,
+   "high": 2607.0,
+   "points": 56.5859,
+   "share": 0.0934,
+   "default_rate": 0.2066
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "(2607.0, 3942.0]",
+   "low": 2607.0,
+   "high": 3942.0,
+   "points": 57.454,
+   "share": 0.0934,
+   "default_rate": 0.198
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "(3942.0, 5797.0]",
+   "low": 3942.0,
+   "high": 5797.0,
+   "points": 58.2094,
+   "share": 0.0934,
+   "default_rate": 0.1907
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "(5797.0, 8606.0]",
+   "low": 5797.0,
+   "high": 8606.0,
+   "points": 59.4281,
+   "share": 0.0934,
+   "default_rate": 0.1794
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "(8606.0, 13391.0]",
+   "low": 8606.0,
+   "high": 13391.0,
+   "points": 61.2484,
+   "share": 0.0934,
+   "default_rate": 0.1635
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "(13391.0, 23448.0]",
+   "low": 13391.0,
+   "high": 23448.0,
+   "points": 63.2898,
+   "share": 0.0934,
+   "default_rate": 0.147
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "(23448.0, inf]",
+   "low": 23448.0,
+   "high": null,
+   "points": 67.9427,
+   "share": 0.0934,
+   "default_rate": 0.1146
+  },
+  {
+   "feature": "bc_open_to_buy",
+   "band": "Missing",
+   "low": null,
+   "high": null,
+   "points": 62.4534,
+   "share": 0.0663,
+   "default_rate": 0.1536
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "band": "(-inf, 1.0]",
+   "low": null,
+   "high": 1.0,
+   "points": 55.2571,
+   "share": 0.1736,
+   "default_rate": 0.2272
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "band": "(1.0, 3.0]",
+   "low": 1.0,
+   "high": 3.0,
+   "points": 56.7826,
+   "share": 0.1451,
+   "default_rate": 0.2084
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "band": "(3.0, 4.0]",
+   "low": 3.0,
+   "high": 4.0,
+   "points": 57.617,
+   "share": 0.0621,
+   "default_rate": 0.1986
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "band": "(4.0, 5.0]",
+   "low": 4.0,
+   "high": 5.0,
+   "points": 58.3765,
+   "share": 0.0551,
+   "default_rate": 0.19
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "band": "(5.0, 7.0]",
+   "low": 5.0,
+   "high": 7.0,
+   "points": 58.7965,
+   "share": 0.0968,
+   "default_rate": 0.1854
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "band": "(7.0, 9.0]",
+   "low": 7.0,
+   "high": 9.0,
+   "points": 59.3603,
+   "share": 0.0779,
+   "default_rate": 0.1793
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "band": "(9.0, 12.0]",
+   "low": 9.0,
+   "high": 12.0,
+   "points": 59.9299,
+   "share": 0.0861,
+   "default_rate": 0.1733
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "band": "(12.0, 16.0]",
+   "low": 12.0,
+   "high": 16.0,
+   "points": 60.5957,
+   "share": 0.0755,
+   "default_rate": 0.1666
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "band": "(16.0, inf]",
+   "low": 16.0,
+   "high": null,
+   "points": 62.0622,
+   "share": 0.0747,
+   "default_rate": 0.1524
+  },
+  {
+   "feature": "mths_since_recent_inq",
+   "band": "Missing",
+   "low": null,
+   "high": null,
+   "points": 63.7928,
+   "share": 0.1532,
+   "default_rate": 0.1369
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "(-inf, 3.0]",
+   "low": null,
+   "high": 3.0,
+   "points": 57.844,
+   "share": 0.1242,
+   "default_rate": 0.2224
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "(3.0, 5.0]",
+   "low": 3.0,
+   "high": 5.0,
+   "points": 58.2866,
+   "share": 0.0824,
+   "default_rate": 0.2058
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "(5.0, 7.0]",
+   "low": 5.0,
+   "high": 7.0,
+   "points": 58.3831,
+   "share": 0.0739,
+   "default_rate": 0.2023
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "(7.0, 10.0]",
+   "low": 7.0,
+   "high": 10.0,
+   "points": 58.541,
+   "share": 0.0953,
+   "default_rate": 0.1967
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "(10.0, 14.0]",
+   "low": 10.0,
+   "high": 14.0,
+   "points": 58.4865,
+   "share": 0.1089,
+   "default_rate": 0.1986
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "(14.0, 18.0]",
+   "low": 14.0,
+   "high": 18.0,
+   "points": 58.7822,
+   "share": 0.0803,
+   "default_rate": 0.1883
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "(18.0, 25.0]",
+   "low": 18.0,
+   "high": 25.0,
+   "points": 59.1145,
+   "share": 0.0967,
+   "default_rate": 0.1773
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "(25.0, 36.0]",
+   "low": 25.0,
+   "high": 36.0,
+   "points": 59.3451,
+   "share": 0.0871,
+   "default_rate": 0.1699
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "(36.0, 63.0]",
+   "low": 36.0,
+   "high": 63.0,
+   "points": 59.8218,
+   "share": 0.0937,
+   "default_rate": 0.1554
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "(63.0, inf]",
+   "low": 63.0,
+   "high": null,
+   "points": 60.4672,
+   "share": 0.0917,
+   "default_rate": 0.1374
+  },
+  {
+   "feature": "mths_since_recent_bc",
+   "band": "Missing",
+   "low": null,
+   "high": null,
+   "points": 59.8999,
+   "share": 0.0656,
+   "default_rate": 0.1531
+  },
+  {
+   "feature": "home_ownership",
+   "band": "MORTGAGE",
+   "low": null,
+   "high": null,
+   "points": 62.599,
+   "share": 0.4953,
+   "default_rate": 0.163
+  },
+  {
+   "feature": "home_ownership",
+   "band": "OWN",
+   "low": null,
+   "high": null,
+   "points": 57.9715,
+   "share": 0.0985,
+   "default_rate": 0.1899
+  },
+  {
+   "feature": "home_ownership",
+   "band": "Other",
+   "low": null,
+   "high": null,
+   "points": 59.8204,
+   "share": 0.0002,
+   "default_rate": 0.1771
+  },
+  {
+   "feature": "home_ownership",
+   "band": "RENT",
+   "low": null,
+   "high": null,
+   "points": 55.0262,
+   "share": 0.406,
+   "default_rate": 0.2088
+  }
+ ],
+ "pd_cap": 0.20180366149688422,
+ "pd_target": 0.12,
+ "cutoffs": {
+  "36": 517.7375515268013,
+  "60": 545.8470241414593
+ },
+ "npv_buffer": 0.01,
+ "discount": 0.08,
+ "servicing": 0.01,
+ "examples": [
+  {
+   "name": "A",
+   "income": 95000,
+   "loan_amnt": 10000,
+   "term": 36,
+   "price": 12.0,
+   "fico_percentile": 0.8,
+   "dti": 12,
+   "acc_open_past_24mths": 2,
+   "num_tl_op_past_12m": 1,
+   "bc_open_to_buy": 15000,
+   "mths_since_recent_inq": 12,
+   "mths_since_recent_bc": 30,
+   "home_ownership": "MORTGAGE",
+   "loan_to_income": 0.10526315789473684,
+   "score": 571.9672797339871,
+   "cutoff": 517.7375515268013,
+   "pd": 0.04522909976604908,
+   "pd_at_price": 0.05992994676513981,
+   "npv_per_$": 0.012559601842862811,
+   "minimum_price": 11.75,
+   "minimum_price_36m": 11.75,
+   "passes_at_36m": true
+  },
+  {
+   "name": "B",
+   "income": 70000,
+   "loan_amnt": 14000,
+   "term": 36,
+   "price": 9.0,
+   "fico_percentile": 0.6,
+   "dti": 18,
+   "acc_open_past_24mths": 3,
+   "num_tl_op_past_12m": 1,
+   "bc_open_to_buy": 9000,
+   "mths_since_recent_inq": 8,
+   "mths_since_recent_bc": 20,
+   "home_ownership": "MORTGAGE",
+   "loan_to_income": 0.2,
+   "score": 547.0318039170202,
+   "cutoff": 517.7375515268013,
+   "pd": 0.09281847521803437,
+   "pd_at_price": 0.07599413516620648,
+   "npv_per_$": -0.03113637712810811,
+   "minimum_price": 14.0,
+   "minimum_price_36m": 14.0,
+   "passes_at_36m": true
+  },
+  {
+   "name": "C",
+   "income": 70000,
+   "loan_amnt": 14000,
+   "term": 60,
+   "price": 15.0,
+   "fico_percentile": 0.55,
+   "dti": 18,
+   "acc_open_past_24mths": 4,
+   "num_tl_op_past_12m": 2,
+   "bc_open_to_buy": 6000,
+   "mths_since_recent_inq": 6,
+   "mths_since_recent_bc": 14,
+   "home_ownership": "RENT",
+   "loan_to_income": 0.2,
+   "score": 530.3005556403722,
+   "cutoff": 545.8470241414593,
+   "pd": 0.2876148266465252,
+   "pd_at_price": 0.2766003351844415,
+   "npv_per_$": -0.06359507100125164,
+   "minimum_price": 23.0,
+   "minimum_price_36m": 18.25,
+   "passes_at_36m": true
+  },
+  {
+   "name": "D",
+   "income": 40000,
+   "loan_amnt": 16000,
+   "term": 36,
+   "price": 18.0,
+   "fico_percentile": 0.2,
+   "dti": 30,
+   "acc_open_past_24mths": 9,
+   "num_tl_op_past_12m": 5,
+   "bc_open_to_buy": 500,
+   "mths_since_recent_inq": 1,
+   "mths_since_recent_bc": 3,
+   "home_ownership": "RENT",
+   "loan_to_income": 0.4,
+   "score": 475.69650898058063,
+   "cutoff": 517.7375515268013,
+   "pd": 0.48081255720304295,
+   "pd_at_price": 0.4720004784698529,
+   "npv_per_$": -0.11842142740701428,
+   "minimum_price": null,
+   "minimum_price_36m": null,
+   "passes_at_36m": false
+  }
+ ],
+ "score_percentiles": {
+  "1": 493.696524834871,
+  "10": 509.6462747956886,
+  "25": 520.4871931482619,
+  "50": 533.0461663887584,
+  "75": 546.2721137561182,
+  "90": 558.7423300693683,
+  "99": 579.8155762185821
+ },
+ "credit": [
+  {
+   "target": 0.1,
+   "year": 2016,
+   "approval": 0.6259,
+   "approval_60m": 0.1548,
+   "bad_rate": 0.1578,
+   "approve_all_$M": -71.4839,
+   "cap_by_term_$M": 63.4376,
+   "single_cutoff_same_approval_$M": 45.6469
+  },
+  {
+   "target": 0.1,
+   "year": 2017,
+   "approval": 0.5789,
+   "approval_60m": 0.1491,
+   "bad_rate": 0.15,
+   "approve_all_$M": -186.7769,
+   "cap_by_term_$M": -29.8662,
+   "single_cutoff_same_approval_$M": -45.856
+  },
+  {
+   "target": 0.1,
+   "year": 2018,
+   "approval": 0.5218,
+   "approval_60m": 0.1217,
+   "bad_rate": 0.0933,
+   "approve_all_$M": -76.8676,
+   "cap_by_term_$M": -15.5227,
+   "single_cutoff_same_approval_$M": -20.7749
+  },
+  {
+   "target": 0.12,
+   "year": 2016,
+   "approval": 0.8004,
+   "approval_60m": 0.3528,
+   "bad_rate": 0.185,
+   "approve_all_$M": -71.4839,
+   "cap_by_term_$M": 46.8782,
+   "single_cutoff_same_approval_$M": 19.0413
+  },
+  {
+   "target": 0.12,
+   "year": 2017,
+   "approval": 0.7564,
+   "approval_60m": 0.3239,
+   "bad_rate": 0.1779,
+   "approve_all_$M": -186.7769,
+   "cap_by_term_$M": -66.8466,
+   "single_cutoff_same_approval_$M": -86.2553
+  },
+  {
+   "target": 0.12,
+   "year": 2018,
+   "approval": 0.7076,
+   "approval_60m": 0.2656,
+   "bad_rate": 0.1127,
+   "approve_all_$M": -76.8676,
+   "cap_by_term_$M": -29.7435,
+   "single_cutoff_same_approval_$M": -35.9607
+  },
+  {
+   "target": 0.15,
+   "year": 2016,
+   "approval": 0.9528,
+   "approval_60m": 0.7822,
+   "bad_rate": 0.2172,
+   "approve_all_$M": -71.4839,
+   "cap_by_term_$M": -18.7974,
+   "single_cutoff_same_approval_$M": -34.8978
+  },
+  {
+   "target": 0.15,
+   "year": 2017,
+   "approval": 0.9292,
+   "approval_60m": 0.7163,
+   "bad_rate": 0.2093,
+   "approve_all_$M": -186.7769,
+   "cap_by_term_$M": -135.0135,
+   "single_cutoff_same_approval_$M": -145.4137
+  },
+  {
+   "target": 0.15,
+   "year": 2018,
+   "approval": 0.9013,
+   "approval_60m": 0.6409,
+   "bad_rate": 0.1346,
+   "approve_all_$M": -76.8676,
+   "cap_by_term_$M": -54.2402,
+   "single_cutoff_same_approval_$M": -58.6797
+  }
+ ],
+ "npv": [
+  {
+   "discount": 0.08,
+   "year": 2013,
+   "rule": "Risk cap",
+   "score_features": 4,
+   "approval": 1.0,
+   "bad_rate": 0.156,
+   "approve_all_$M": 10.1379,
+   "npv_$M": 10.1379,
+   "npv_per_$": 0.0051,
+   "difference_vs_cap_$M": 0.0,
+   "std_error_$M": 0.0
+  },
+  {
+   "discount": 0.08,
+   "year": 2013,
+   "rule": "NPV only",
+   "score_features": 4,
+   "approval": 0.5816,
+   "bad_rate": 0.2019,
+   "approve_all_$M": 10.1379,
+   "npv_$M": 22.902,
+   "npv_per_$": 0.0198,
+   "difference_vs_cap_$M": 25.704,
+   "std_error_$M": 1.2681
+  },
+  {
+   "discount": 0.08,
+   "year": 2013,
+   "rule": "Risk cap + NPV",
+   "score_features": 4,
+   "approval": 0.4785,
+   "bad_rate": 0.2117,
+   "approve_all_$M": 10.1379,
+   "npv_$M": 22.7675,
+   "npv_per_$": 0.0236,
+   "difference_vs_cap_$M": 26.3447,
+   "std_error_$M": 1.2542
+  },
+  {
+   "discount": 0.08,
+   "year": 2014,
+   "rule": "Risk cap",
+   "score_features": 8,
+   "approval": 0.7367,
+   "bad_rate": 0.1338,
+   "approve_all_$M": -102.488,
+   "npv_$M": -40.9568,
+   "npv_per_$": -0.0185,
+   "difference_vs_cap_$M": 0.0,
+   "std_error_$M": 0.0
+  },
+  {
+   "discount": 0.08,
+   "year": 2014,
+   "rule": "NPV only",
+   "score_features": 8,
+   "approval": 0.336,
+   "bad_rate": 0.2293,
+   "approve_all_$M": -102.488,
+   "npv_$M": -19.1167,
+   "npv_per_$": -0.0174,
+   "difference_vs_cap_$M": -2.4114,
+   "std_error_$M": 1.3372
+  },
+  {
+   "discount": 0.08,
+   "year": 2014,
+   "rule": "Risk cap + NPV",
+   "score_features": 8,
+   "approval": 0.1831,
+   "bad_rate": 0.1965,
+   "approve_all_$M": -102.488,
+   "npv_$M": -0.5754,
+   "npv_per_$": -0.0011,
+   "difference_vs_cap_$M": 9.9805,
+   "std_error_$M": 0.8437
+  },
+  {
+   "discount": 0.08,
+   "year": 2015,
+   "rule": "Risk cap",
+   "score_features": 9,
+   "approval": 0.8056,
+   "bad_rate": 0.1521,
+   "approve_all_$M": -410.3714,
+   "npv_$M": -208.9619,
+   "npv_per_$": -0.0499,
+   "difference_vs_cap_$M": 0.0,
+   "std_error_$M": 0.0
+  },
+  {
+   "discount": 0.08,
+   "year": 2015,
+   "rule": "NPV only",
+   "score_features": 9,
+   "approval": 0.2567,
+   "bad_rate": 0.2631,
+   "approve_all_$M": -410.3714,
+   "npv_$M": -113.2576,
+   "npv_per_$": -0.0761,
+   "difference_vs_cap_$M": -68.6938,
+   "std_error_$M": 1.7879
+  },
+  {
+   "discount": 0.08,
+   "year": 2015,
+   "rule": "Risk cap + NPV",
+   "score_features": 9,
+   "approval": 0.1358,
+   "bad_rate": 0.2414,
+   "approve_all_$M": -410.3714,
+   "npv_$M": -43.039,
+   "npv_per_$": -0.0568,
+   "difference_vs_cap_$M": -18.8813,
+   "std_error_$M": 1.2188
+  },
+  {
+   "discount": 0.08,
+   "year": 2016,
+   "rule": "Risk cap",
+   "score_features": 9,
+   "approval": 0.8004,
+   "bad_rate": 0.185,
+   "approve_all_$M": -448.2369,
+   "npv_$M": -240.5826,
+   "npv_per_$": -0.0783,
+   "difference_vs_cap_$M": 0.0,
+   "std_error_$M": 0.0
+  },
+  {
+   "discount": 0.08,
+   "year": 2016,
+   "rule": "NPV only",
+   "score_features": 9,
+   "approval": 0.2875,
+   "bad_rate": 0.276,
+   "approve_all_$M": -448.2369,
+   "npv_$M": -132.4886,
+   "npv_per_$": -0.1088,
+   "difference_vs_cap_$M": -79.3322,
+   "std_error_$M": 1.7282
+  },
+  {
+   "discount": 0.08,
+   "year": 2016,
+   "rule": "Risk cap + NPV",
+   "score_features": 9,
+   "approval": 0.1615,
+   "bad_rate": 0.2643,
+   "approve_all_$M": -448.2369,
+   "npv_$M": -62.1215,
+   "npv_per_$": -0.0947,
+   "difference_vs_cap_$M": -34.7135,
+   "std_error_$M": 1.2528
+  },
+  {
+   "discount": 0.08,
+   "year": 2017,
+   "rule": "Risk cap",
+   "score_features": 9,
+   "approval": 0.7564,
+   "bad_rate": 0.1779,
+   "approve_all_$M": -319.2938,
+   "npv_$M": -160.3855,
+   "npv_per_$": -0.1083,
+   "difference_vs_cap_$M": 0.0,
+   "std_error_$M": 0.0
+  },
+  {
+   "discount": 0.08,
+   "year": 2017,
+   "rule": "NPV only",
+   "score_features": 9,
+   "approval": 0.2809,
+   "bad_rate": 0.2505,
+   "approve_all_$M": -319.2938,
+   "npv_$M": -89.4605,
+   "npv_per_$": -0.1438,
+   "difference_vs_cap_$M": -55.1205,
+   "std_error_$M": 1.3793
+  },
+  {
+   "discount": 0.08,
+   "year": 2017,
+   "rule": "Risk cap + NPV",
+   "score_features": 9,
+   "approval": 0.1592,
+   "bad_rate": 0.2434,
+   "approve_all_$M": -319.2938,
+   "npv_$M": -45.0471,
+   "npv_per_$": -0.134,
+   "difference_vs_cap_$M": -29.15,
+   "std_error_$M": 1.0145
+  },
+  {
+   "discount": 0.08,
+   "year": 2018,
+   "rule": "Risk cap",
+   "score_features": 9,
+   "approval": 0.7076,
+   "bad_rate": 0.1127,
+   "approve_all_$M": -99.4523,
+   "npv_$M": -44.368,
+   "npv_per_$": -0.1016,
+   "difference_vs_cap_$M": 0.0,
+   "std_error_$M": 0.0
+  },
+  {
+   "discount": 0.08,
+   "year": 2018,
+   "rule": "NPV only",
+   "score_features": 9,
+   "approval": 0.1956,
+   "bad_rate": 0.1763,
+   "approve_all_$M": -99.4523,
+   "npv_$M": -18.574,
+   "npv_per_$": -0.1478,
+   "difference_vs_cap_$M": -12.0927,
+   "std_error_$M": 0.6956
+  },
+  {
+   "discount": 0.08,
+   "year": 2018,
+   "rule": "Risk cap + NPV",
+   "score_features": 9,
+   "approval": 0.1085,
+   "bad_rate": 0.1651,
+   "approve_all_$M": -99.4523,
+   "npv_$M": -8.4215,
+   "npv_per_$": -0.1342,
+   "difference_vs_cap_$M": -5.5369,
+   "std_error_$M": 0.4692
+  }
+ ]
+}

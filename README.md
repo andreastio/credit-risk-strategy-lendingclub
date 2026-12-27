@@ -4,6 +4,24 @@ Credit risk analysis and strategy built on the LendingClub loan dataset.
 
 **[Read the full business report](https://claude.ai/artifact/AHNNSnJkcNLyyvvoyozjZL)** — scorecard performance, approval-cutoff strategy, risk-based pricing, and loan-amount guidance, written up for a non-technical audience.
 
+**New here? Start with [`notebooks/00_summary.ipynb`](notebooks/00_summary.ipynb)**: the approval flow, the scorecard, four example applicants and the results on one page.
+
+## How a loan gets approved
+
+```mermaid
+flowchart TD
+    A["1. Score the borrower<br/>9 borrower features"] --> B{"2. Risk cap by term<br/>Default risk 20% or less?<br/>Score 518+ (36 months), 546+ (60 months)"}
+    B -- Yes --> C["3. Amount and income checks<br/>Limit by score band, proof of income"]
+    B -- No --> D{"60-month request<br/>with score 518+?"}
+    D -- Yes --> E["Offer 36 months"]
+    D -- No --> X["Decline"]
+    C --> F{"4. Price check<br/>NPV at least 1% of the loan?"}
+    F -- Yes --> G["Approve"]
+    F -- No --> H["Raise to the minimum price,<br/>or decline"]
+```
+
+The cap comes before price, so a high price cannot buy approval for a borrower who is too risky. The score, the cap and the NPV check (as approve or decline) were backtested. Loan limits, proof of income, the 36-month offer and repricing are proposed and not yet tested. Cutoffs shown use loans issued in 2007–2015.
+
 ## The scorecard: 9 borrower features
 
 | Group | Features |
@@ -36,6 +54,7 @@ wordsforthewise/lending-club
 
 ## Notebooks
 
+- `notebooks/00_summary.ipynb`: high-level summary of the approval flow, scorecard and results. It reads `results/summary.json`, so it runs in seconds.
 - `notebooks/eda.ipynb` — exploratory analysis of loan volume, default rates by grade/term/purpose, and key risk drivers.
 - `notebooks/scorecard.ipynb` — the final WOE/logistic-regression credit scorecard (9 features, out-of-time validated, Individual applications only), plus four business applications built on it: approval-cutoff strategy, risk-based pricing, loan-amount/exposure guidance, and term-specific cutoffs.
 - `notebooks/challenger_lightgbm.ipynb` — an explainable LightGBM challenger to the scorecard: monotonic constraints, walk-forward comparison, swap-set analysis, SHAP explanations, adverse-action reason codes, and PSI monitoring. (On macOS, LightGBM needs `brew install libomp`.)
