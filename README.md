@@ -4,6 +4,28 @@ Credit risk analysis and strategy built on the LendingClub loan dataset.
 
 **[Read the full business report](https://claude.ai/artifact/AHNNSnJkcNLyyvvoyozjZL)** — scorecard performance, approval-cutoff strategy, risk-based pricing, and loan-amount guidance, written up for a non-technical audience.
 
+## The scorecard: 9 borrower features
+
+| Group | Features |
+|---|---|
+| Debt load | `loan_to_income`, `dti` |
+| Credit record | `fico_percentile` |
+| Recent credit seeking | `acc_open_past_24mths`, `num_tl_op_past_12m`, `mths_since_recent_inq`, `mths_since_recent_bc` |
+| Financial cushion | `bc_open_to_buy`, `home_ownership` |
+
+**Loan term, loan amount and income verification are not features.** They are underwriting levers applied after the score: a stricter cutoff for 60-month loans, loan limits by score band, and a proof-of-income rule.
+
+## Results against the loans LendingClub actually funded
+
+Each year uses only what was known on 1 January (see [`npv_underwriting.ipynb`](notebooks/npv_underwriting.ipynb), Section 7).
+
+| Policy | Test years | LendingClub actual | Proposed | Loans kept |
+|---|---|---|---|---|
+| Risk cap by term, 12% target (profit) | 2016–2018 | -$335.1M | **-$49.7M** | 71–80% |
+| Risk cap + NPV (NPV at 8%) | 2013–2014 | -$92.4M | **+$22.2M** | 18–48% |
+
+These are backtests on finished individual loans, and much of the NPV gain comes from lending less. The 9 features, the 12% target and the NPV rule were chosen using data from some of these years. From 2015 on, adding NPV picked worse loans than the risk cap alone.
+
 ## Data
 
 Dataset is pulled from Kaggle via `kagglehub` (see `download_data.py`):
@@ -18,17 +40,17 @@ wordsforthewise/lending-club
 - `notebooks/scorecard.ipynb` — the final WOE/logistic-regression credit scorecard (9 features, out-of-time validated, Individual applications only), plus four business applications built on it: approval-cutoff strategy, risk-based pricing, loan-amount/exposure guidance, and term-specific cutoffs.
 - `notebooks/challenger_lightgbm.ipynb` — an explainable LightGBM challenger to the scorecard: monotonic constraints, walk-forward comparison, swap-set analysis, SHAP explanations, adverse-action reason codes, and PSI monitoring. (On macOS, LightGBM needs `brew install libomp`.)
 - `notebooks/macro_early_warning.ipynb`: tests whether macro/sentiment data (FRED) or the lender's own early-vintage performance would have caught the 2016–2017 deterioration, for PD calibration and cutoff strategy.
-- `notebooks/npv_underwriting.ipynb`: expected NPV at approval by score, term and price, tested against the risk cap by term for 2013–2018, with a strict check that uses only outcomes known at the time.
+- `notebooks/npv_underwriting.ipynb`: expected NPV at approval by score, term and price, tested against the risk cap by term for 2013–2018, with a leakage-free test that uses only what was known on each decision date.
 
 ## Scorecard design decisions
 
-- **Out-of-time validation, not random split.** Model trains on loans issued 2007–2015 and is validated on loans issued in 2016. 2017–2018 vintages are excluded entirely: LendingClub loans that are still current or freshly charged off skew the resolved-loan mix for recent vintages (many haven't had time to reach a final outcome yet), which would bias any out-of-sample read on those periods.
+- **Out-of-time validation, not random split.** Model trains on loans issued 2007–2015 and is validated on loans issued in 2016. 2017–2018 vintages are left out of this main test and appear only in the year-by-year tests: LendingClub loans that are still current or freshly charged off skew the resolved-loan mix for recent vintages (many haven't had time to reach a final outcome yet), which biases any out-of-sample read on those periods.
 
 - **No LendingClub-assigned risk fields.** `grade`, `sub_grade`, `int_rate`, and `installment` are excluded from the feature set — those are LendingClub's own underwriting output, and including them would leak the answer into the model rather than building an independent risk view.
 
 - **The score describes the borrower only.** Three inputs that belong to underwriting were taken out of the score and moved to policy:
 
-  | Input | Why it is not in the score | Where it is used |
+  | Input (not in the score) | Why | Where it is used |
   |---|---|---|
   | `term_months` | Product parameter set by the lender | PD by term, with a stricter cutoff for 60-month loans |
   | `loan_amnt` | Product parameter; its risk is already in `loan_to_income` | Loan limits by score band |
@@ -48,7 +70,7 @@ wordsforthewise/lending-club
 
   The mitigation: each loan's FICO is converted to its **percentile rank against a trailing 6-month window of prior originations** (`fico_percentile`) before it's WOE-binned into the model. Score revamps typically preserve relative ordering between borrowers even when they shift the absolute point scale, so a percentile rank stays meaningful across a version change in a way a fixed bin edge does not.
 
-  This came at effectively no performance cost — the percentile version matched (out-of-sample, even slightly beat) the raw-FICO version:
+  This came at effectively no performance cost — in the first version of the scorecard, the percentile version matched (out-of-sample, even slightly beat) the raw-FICO version:
 
   | | Raw FICO | No FICO | FICO-percentile |
   |---|---|---|---|
@@ -57,23 +79,20 @@ wordsforthewise/lending-club
 
   Trade-off worth tracking: this requires maintaining a live rolling reference distribution at scoring time, and because the percentile is always relative to a moving population, it would mask a genuine population-wide credit-quality shift (everyone getting riskier just re-centers the percentiles). The raw score's own trend/PSI should still be monitored separately as a signal, even though it isn't a model input.
 
-- **This completes the systematic sweep — full field-by-field results:**
+- **This completes the systematic sweep — full field-by-field results for borrower fields (underwriting inputs are listed separately above):**
 
   | Field | IV | Verdict |
   |---|---|---|
-  | `term_months` | 0.240 | Excluded: product parameter, used in underwriting policy |
   | `loan_to_income` | 0.125 | Selected |
   | `fico_percentile` | 0.110 | Selected |
   | `acc_open_past_24mths` | 0.083 | Selected |
   | `dti` | 0.075 | Selected |
   | `num_tl_op_past_12m` | 0.058 | Selected |
   | `bc_open_to_buy` | 0.055 | Selected |
-  | `verification_status` | 0.051 | Excluded: lender process step, used in underwriting policy |
   | `mo_sin_rcnt_tl` | 0.043 | Removed: redundant |
   | `total_bc_limit` | 0.041 | Removed: redundant |
   | `tot_hi_cred_lim` | 0.040 | Removed: redundant |
   | `mths_since_recent_inq` | 0.040 | Selected |
-  | `loan_amnt` | 0.037 | Excluded: product parameter, used in underwriting policy |
   | `mo_sin_rcnt_rev_tl_op` | 0.033 | Removed: redundant |
   | `percent_bc_gt_75` | 0.033 | Removed: redundant |
   | `num_actv_rev_tl` | 0.032 | Removed: redundant |
@@ -177,7 +196,7 @@ The trigger doesn't find better borrowers. It tells you how much to tighten, and
 
   **Second forward test — re-optimize on 2017, apply to 2018.** 2017's harsh economics push the profit-maximizing cutoff much higher (score ≥ 559.4, only a 10.5% approval rate) than 2016's more lenient 531.0. Applied forward to 2018 — a much smaller, more right-censored sample (49,230 resolved loans, 15.2% bad rate vs. ~23% for 2016/2017, a clear immaturity artifact, not real improvement) — that conservative cutoff comes close to breakeven (-$0.88M) while the older 2016 cutoff loses considerably more on the same population (-$23.6M) despite approving ~5.3x more loans. Given the tiny, skewed 2018 sample this is **suggestive, not statistically conclusive** — but it's directionally consistent with the same lesson: re-calibrate the cutoff to current conditions rather than freezing it.
 
-  **The definitive version — a proper walk-forward backtest (`notebooks/scorecard.ipynb`, Section 12).** The two checks above both had a subtle look-ahead problem: their cutoffs were chosen using the same year they were then evaluated on. Section 12 removes most of this — for each year Y, both the scorecard *and* the cutoff are refit using only loans issued strictly before Y (an expanding window), then applied unchanged to year Y. One limit remains: some of those loans finished only after year Y began, so a lender would not yet have known their outcome, and the walk-forward results here are somewhat optimistic.
+  **The definitive version — a proper walk-forward backtest (`notebooks/scorecard.ipynb`, Section 12).** The two checks above both had a subtle look-ahead problem: their cutoffs were chosen using the same year they were then evaluated on. Section 12 removes most of this — for each year Y, both the scorecard *and* the cutoff are refit using only loans issued strictly before Y (an expanding window), then applied unchanged to year Y. One limit remains: some of those loans finished only after year Y began, so a lender would not yet have known their outcome, and the walk-forward results here are somewhat optimistic. The headline results at the top of this README remove that leak.
 
   | Test year | Trained on | Cutoff (backward-only) | Approval rate | Bad rate | Accept-all profit | Cutoff profit |
   |---|---|---|---|---|---|---|
@@ -207,40 +226,41 @@ The trigger doesn't find better borrowers. It tells you how much to tighten, and
 
 ### Term-specific cutoffs
 
-Loan term is an underwriting lever here (Section 16). PD is calibrated separately for 36- and 60-month loans, and policy sets one maximum PD for both. The same cap gives a score cutoff 24 to 28 points higher for 60-month loans. The cap is set on past data so the approved book meets a target bad rate, then applied to the next year:
+Loan term is an underwriting lever here (Section 16). PD is calibrated separately for 36- and 60-month loans, and policy sets one maximum PD for both. The same cap gives a score cutoff 24 to 28 points higher for 60-month loans. The cap is set on past data so the approved book meets a target bad rate, then applied to the next year. Leakage-free results (`npv_underwriting.ipynb`, Section 7):
 
-| Target | Test year | Approval | PD cap by term | Single cutoff, same approval |
-|---|---|---|---|---|
-| 10% | 2016 | 50.1% | **+$59.8M** | +$50.6M |
-| 10% | 2017 | 44.7% | **-$10.0M** | -$20.3M |
-| 10% | 2018 | 43.9% | **-$8.6M** | -$12.9M |
-| 12% | 2016 | 68.2% | **+$61.6M** | +$43.7M |
-| 12% | 2017 | 61.1% | **-$30.6M** | -$44.7M |
-| 12% | 2018 | 59.2% | **-$17.0M** | -$22.3M |
-| 15% | 2016 | 88.4% | **+$23.6M** | +$2.7M |
-| 15% | 2017 | 82.4% | **-$84.9M** | -$97.8M |
-| 15% | 2018 | 79.1% | **-$37.1M** | -$40.9M |
+| Target | Test year | Approval | LendingClub actual | PD cap by term | Single cutoff, same approval |
+|---|---|---|---|---|---|
+| 10% | 2016 | 62.6% | -$71.5M | **+$63.4M** | +$45.6M |
+| 10% | 2017 | 57.9% | -$186.8M | **-$29.9M** | -$45.9M |
+| 10% | 2018 | 52.2% | -$76.9M | **-$15.5M** | -$20.8M |
+| 12% | 2016 | 80.0% | -$71.5M | **+$46.9M** | +$19.0M |
+| 12% | 2017 | 75.6% | -$186.8M | **-$66.8M** | -$86.3M |
+| 12% | 2018 | 70.8% | -$76.9M | **-$29.7M** | -$36.0M |
+| 15% | 2016 | 95.3% | -$71.5M | **-$18.8M** | -$34.9M |
+| 15% | 2017 | 92.9% | -$186.8M | **-$135.0M** | -$145.4M |
+| 15% | 2018 | 90.1% | -$76.9M | **-$54.2M** | -$58.7M |
 
-The PD cap by term does better in all nine tests at the same approval rate. Against a single cutoff at the same *target*, it approves more loans every time and earns more at 10% and 12%, but at 15% it is slightly behind in 2016 and level in 2017. PD by term also corrects most of the 60-month gap: for 2016 the score alone implies 22% default, PD by term 32%, actual 36%.
+The PD cap by term does better in all nine tests at the same approval rate. The 24 to 28 point gap and the comparisons below come from `scorecard.ipynb`, Section 16, which learns from some outcomes that came later. Against a single cutoff at the same *target*, it approves more loans every time and earns more at 10% and 12%, but at 15% it is slightly behind in 2016 and level in 2017. PD by term also corrects most of the 60-month gap: for 2016 the score alone implies 22% default, PD by term 32%, actual 36%.
 
 Two other inputs were tested in the PD and left out. Loan amount came out with a reversed sign and lowered profit in all three years, so it is used for loan limits instead. Verification status changed profit by less than $1M a year, so it is better used as a proof-of-income rule.
 
-Caveats: the cutoffs use only earlier-issued loans, but some of those loans finished after the test year began, and the design was chosen after seeing these years; results use resolved loans only, which makes recent 60-month results the least reliable; and moving a declined 60-month applicant to a 36-month loan is not modelled.
+Caveats: the design was chosen after seeing these years; results use resolved loans only, which makes recent 60-month results the least reliable; and moving a declined 60-month applicant to a 36-month loan is not modelled.
 
 ### NPV underwriting
 
-[`notebooks/npv_underwriting.ipynb`](notebooks/npv_underwriting.ipynb) asks whether each loan is worth making at its price and term. Expected NPV at approval combines PD (from score, term and price), payment timing, recoveries, an assumed 8% discount rate (funding included) and 1% servicing cost. The table shows realized NPV compared with the risk cap by term, tightened to the same approval rate:
+[`notebooks/npv_underwriting.ipynb`](notebooks/npv_underwriting.ipynb) asks whether each loan is worth making at its price and term. Expected NPV at approval combines PD (from score, term and price), payment timing, recoveries, an assumed 8% discount rate (funding included) and 1% servicing cost. Leakage-free results:
 
-| Test year | NPV only | Risk cap + NPV | Approval, risk cap + NPV |
-|---|---|---|---|
-| 2013 | +$27.3M | **+$15.4M** | 20.7% |
-| 2014 | -$4.0M | **+$11.8M** | 16.7% |
-| 2016 | -$20.7M | -$6.4M | 6.0% |
-| 2017 | -$12.3M | -$4.1M | 3.4% |
-| 2018 | -$2.0M | -$0.8M | 2.4% |
+| Test year | Approved | LendingClub actual | Risk cap + NPV | Against the risk cap at the same approval rate |
+|---|---|---|---|---|
+| 2013 | 48% | +$10.1M | **+$22.8M** | **+$26.3M** |
+| 2014 | 18% | -$102.5M | **-$0.6M** | **+$10.0M** |
+| 2015 | 14% | -$410.4M | -$43.0M | -$18.9M |
+| 2016 | 16% | -$448.2M | -$62.1M | -$34.7M |
+| 2017 | 16% | -$319.3M | -$45.0M | -$29.2M |
+| 2018 | 11% | -$99.5M | -$8.4M | -$5.5M |
 
-**NPV with a risk cap picked better loans in 2013 and 2014, and worse ones once defaults rose.** It favours high-priced loans, whose defaults then ran above what past data implied. The signs are the same at 4% and 6%. A stricter check on 36-month loans, using only outcomes known at the time, agrees: ahead in 2013 and 2014, behind in 2015. NPV therefore suits minimum pricing and declining underpriced loans, with the risk cap kept as the main control.
+**NPV with a risk cap picked better loans in 2013 and 2014, and worse ones once defaults rose.** The last column removes the effect of simply lending less. In 2013 the cap rejected nobody, so that gain is NPV alone. NPV favours high-priced loans, and from 2015 those defaulted more than past data implied. The combined rule has the same signs at 4% and 6%. NPV therefore suits minimum pricing and declining underpriced loans, with the risk cap kept as the main control.
 
-Caveats: 2016–2018 cover finished loans only; payment timing is estimated from totals and last payment dates; the combined rule was designed after an exploratory test on these years.
+Caveats: 2016–2018 cover finished loans only; payment timing is estimated from totals and last payment dates; the combined rule was designed after an exploratory test on these years; recovery amounts are final totals because the data has no recovery dates.
 
 Full detail, caveats, and recommendations are in the [business report](https://claude.ai/artifact/AHNNSnJkcNLyyvvoyozjZL) linked at the top.
