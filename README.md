@@ -13,12 +13,11 @@ flowchart TD
     A["1. Score the borrower<br/>9 borrower features"] --> B{"2. Risk cap by term<br/>Default risk 20% or less?<br/>Score 518+ (36 months), 546+ (60 months)"}
     B -- Yes --> C["3. Amount and income checks<br/>Limit by score band, proof of income"]
     B -- No --> X["Decline"]
-    C --> F{"4. Price check<br/>NPV at least 1% of the loan?"}
-    F -- Yes --> G["Approve"]
-    F -- No --> H["Raise to the minimum price,<br/>or decline"]
+    C --> F["4. Set the price<br/>Lowest price at which NPV is 1% of the loan"]
+    F --> G["Approve at that price or higher"]
 ```
 
-The cap comes before price, so a high price cannot buy approval for a borrower who is too risky. The score, the cap and the NPV check (as approve or decline) were backtested. Loan limits, proof of income and repricing are proposed and not yet tested. Cutoffs shown use loans issued in 2007–2015.
+The risk cap decides who is approved, and NPV only sets the price. A high price therefore cannot buy approval for a borrower who is too risky. The score and the cap were backtested. Loan limits, proof of income and NPV pricing are proposed and not yet tested. Cutoffs shown use loans issued in 2007–2015.
 
 ## The scorecard: 9 borrower features
 
@@ -38,9 +37,9 @@ Each year uses only what was known on 1 January (see [`npv_underwriting.ipynb`](
 | Policy | Test years | LendingClub actual | Proposed | Loans kept |
 |---|---|---|---|---|
 | Risk cap by term, 12% target (profit) | 2016–2018 | -$335.1M | **-$49.7M** | 71–80% |
-| Risk cap + NPV (NPV at 8%) | 2013–2014 | -$92.4M | **+$22.2M** | 18–48% |
+| Risk cap + NPV as an approval rule, tested but not adopted (NPV at 8%) | 2013–2014 | -$92.4M | **+$22.2M** | 18–48% |
 
-These are backtests on finished individual loans, and much of the NPV gain comes from lending less. The 9 features, the 12% target and the NPV rule were chosen using data from some of these years. From 2015 on, adding NPV picked worse loans than the risk cap alone.
+These are backtests on finished individual loans, and much of the NPV gain comes from lending less. The 9 features, the 12% target and the NPV rule were chosen using data from some of these years. From 2015 on, adding NPV picked worse loans than the risk cap alone, so the proposed flow uses NPV only for pricing.
 
 ## Data
 
@@ -267,16 +266,16 @@ Caveats: the design was chosen after seeing these years; results use resolved lo
 
 [`notebooks/npv_underwriting.ipynb`](notebooks/npv_underwriting.ipynb) asks whether each loan is worth making at its price and term. Expected NPV at approval combines PD (from score, term and price), payment timing, recoveries, an assumed 8% discount rate (funding included) and 1% servicing cost. Leakage-free results:
 
-| Test year | Approved | LendingClub actual | Risk cap + NPV | Against the risk cap at the same approval rate |
-|---|---|---|---|---|
-| 2013 | 48% | +$10.1M | **+$22.8M** | **+$26.3M** |
-| 2014 | 18% | -$102.5M | **-$0.6M** | **+$10.0M** |
-| 2015 | 14% | -$410.4M | -$43.0M | -$18.9M |
-| 2016 | 16% | -$448.2M | -$62.1M | -$34.7M |
-| 2017 | 16% | -$319.3M | -$45.0M | -$29.2M |
-| 2018 | 11% | -$99.5M | -$8.4M | -$5.5M |
+| Test year | Loans kept | Risk cap + NPV | Risk cap only, same number of loans | Difference | Better |
+|---|---|---|---|---|---|
+| 2013 | 48% | +$22.8M | -$3.6M | +$26.3M | Cap + NPV |
+| 2014 | 18% | -$0.6M | -$10.6M | +$10.0M | Cap + NPV |
+| 2015 | 14% | -$43.0M | -$24.2M | -$18.9M | Cap only |
+| 2016 | 16% | -$62.1M | -$27.4M | -$34.7M | Cap only |
+| 2017 | 16% | -$45.0M | -$15.9M | -$29.2M | Cap only |
+| 2018 | 11% | -$8.4M | -$2.9M | -$5.5M | Cap only |
 
-**NPV with a risk cap picked better loans in 2013 and 2014, and worse ones once defaults rose.** The last column removes the effect of simply lending less. In 2013 the cap rejected nobody, so that gain is NPV alone. NPV favours high-priced loans, and from 2015 those defaulted more than past data implied. The combined rule has the same signs at 4% and 6%. NPV therefore suits minimum pricing and declining underpriced loans, with the risk cap kept as the main control.
+**NPV with a risk cap picked better loans in 2013 and 2014, and worse ones once defaults rose.** Both rules fund the same number of loans, so the difference shows only which one chooses better. NPV favours high-priced loans, and from 2015 those defaulted more than past data implied. The combined rule has the same signs at 4% and 6%. The risk cap therefore decides who is approved, and NPV only sets the minimum price.
 
 **Calibrating NPV to recent loans did not fix this (Section 8).** Scaling default and payoff rates by term and price band, using the latest 12 observable months, made expected NPV slightly less accurate in 2014 and 2015, when recent loans still looked good. It closed only a small part of the gap in 2016–2018. The factors are more useful for monitoring which price bands are drifting.
 
