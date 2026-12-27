@@ -769,9 +769,7 @@
    "pd": 0.04522909976604908,
    "pd_at_price": 0.05992994676513981,
    "npv_per_$": 0.012559601842862811,
-   "minimum_price": 11.75,
-   "minimum_price_36m": 11.75,
-   "passes_at_36m": true
+   "minimum_price": 11.75
   },
   {
    "name": "B",
@@ -793,9 +791,7 @@
    "pd": 0.09281847521803437,
    "pd_at_price": 0.07599413516620648,
    "npv_per_$": -0.03113637712810811,
-   "minimum_price": 14.0,
-   "minimum_price_36m": 14.0,
-   "passes_at_36m": true
+   "minimum_price": 14.0
   },
   {
    "name": "C",
@@ -817,9 +813,7 @@
    "pd": 0.2876148266465252,
    "pd_at_price": 0.2766003351844415,
    "npv_per_$": -0.06359507100125164,
-   "minimum_price": 23.0,
-   "minimum_price_36m": 18.25,
-   "passes_at_36m": true
+   "minimum_price": 23.0
   },
   {
    "name": "D",
@@ -841,9 +835,7 @@
    "pd": 0.48081255720304295,
    "pd_at_price": 0.4720004784698529,
    "npv_per_$": -0.11842142740701428,
-   "minimum_price": null,
-   "minimum_price_36m": null,
-   "passes_at_36m": false
+   "minimum_price": null
   }
  ],
  "score_percentiles": {
