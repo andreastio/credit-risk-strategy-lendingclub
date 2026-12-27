@@ -15,7 +15,7 @@ wordsforthewise/lending-club
 ## Notebooks
 
 - `notebooks/eda.ipynb` — exploratory analysis of loan volume, default rates by grade/term/purpose, and key risk drivers.
-- `notebooks/scorecard.ipynb` — the final WOE/logistic-regression credit scorecard (21 features, out-of-time validated, Individual applications only), plus four business applications built on it: approval-cutoff strategy, risk-based pricing, loan-amount/exposure guidance, and term-specific cutoffs.
+- `notebooks/scorecard.ipynb` — the final WOE/logistic-regression credit scorecard (9 features, out-of-time validated, Individual applications only), plus four business applications built on it: approval-cutoff strategy, risk-based pricing, loan-amount/exposure guidance, and term-specific cutoffs.
 - `notebooks/challenger_lightgbm.ipynb` — an explainable LightGBM challenger to the scorecard: monotonic constraints, walk-forward comparison, swap-set analysis, SHAP explanations, adverse-action reason codes, and PSI monitoring. (On macOS, LightGBM needs `brew install libomp`.)
 - `notebooks/macro_early_warning.ipynb`: tests whether macro/sentiment data (FRED) or the lender's own early-vintage performance would have caught the 2016–2017 deterioration, for PD calibration and cutoff strategy.
 
@@ -25,15 +25,23 @@ wordsforthewise/lending-club
 
 - **No LendingClub-assigned risk fields.** `grade`, `sub_grade`, `int_rate`, and `installment` are excluded from the feature set — those are LendingClub's own underwriting output, and including them would leak the answer into the model rather than building an independent risk view.
 
-- **Loan term is not in the score.** `term_months` has the highest IV of any field (0.240), but it is a product parameter the lender offers, not something about the borrower. The score ranks the borrower; term comes back afterwards as PD by term and a stricter cutoff for 60-month loans (see [Term-specific cutoffs](#term-specific-cutoffs)). This costs discrimination:
+- **The score describes the borrower only.** Three inputs that belong to underwriting were taken out of the score and moved to policy:
 
-  | Test Gini | With term (22 features) | Without term (21 features) |
+  | Input | Why it is not in the score | Where it is used |
   |---|---|---|
-  | 2016 | 0.3867 | 0.3579 |
-  | 2017 | 0.3694 | 0.3592 |
-  | 2018 | 0.3572 | 0.3475 |
+  | `term_months` | Product parameter set by the lender | PD by term, with a stricter cutoff for 60-month loans |
+  | `loan_amnt` | Product parameter; its risk is already in `loan_to_income` | Loan limits by score band |
+  | `verification_status` | A lender process step; verified borrowers default *more*, most likely because LendingClub checked riskier applicants | Proof-of-income rule |
 
-  `loan_amnt` and `loan_to_income` also depend partly on the product requested. They stay in because the amount is the applicant's request and measures affordability.
+  `loan_to_income` stays in the score as a measure of affordability.
+
+- **Redundant features were removed.** Of the 19 borrower features left, 10 added almost nothing. They were dropped one at a time using only pre-2016 data (fit on 2007–2014, compared on 2015) until every coefficient had the expected sign. See `scorecard.ipynb`, Section 17.
+
+  | Test Gini | 22 features (original) | 21 (no term) | 19 (no underwriting inputs) | **9 (final)** |
+  |---|---|---|---|---|
+  | 2016 | 0.3867 | 0.3579 | 0.3531 | **0.3504** |
+  | 2017 | 0.3694 | 0.3592 | 0.3540 | **0.3501** |
+  | 2018 | 0.3572 | 0.3475 | 0.3378 | **0.3320** |
 
 - **FICO is included as a rolling percentile, not a raw score.** Bureau scoring models get revamped periodically (e.g. FICO 8 → 9 → 10), and the dataset has no field indicating which score version was used or when it changed — so there's no way to detect a revamp from the data directly. Using a fixed score cutoff (e.g. "FICO < 667") risks going stale silently if the bureau shifts its scale.
 
@@ -59,20 +67,20 @@ wordsforthewise/lending-club
   | `dti` | 0.075 | Selected |
   | `num_tl_op_past_12m` | 0.058 | Selected |
   | `bc_open_to_buy` | 0.055 | Selected |
-  | `verification_status` | 0.051 | Selected |
-  | `mo_sin_rcnt_tl` | 0.043 | Selected |
-  | `total_bc_limit` | 0.041 | Selected |
-  | `tot_hi_cred_lim` | 0.040 | Selected |
+  | `verification_status` | 0.051 | Excluded: lender process step, used in underwriting policy |
+  | `mo_sin_rcnt_tl` | 0.043 | Removed: redundant |
+  | `total_bc_limit` | 0.041 | Removed: redundant |
+  | `tot_hi_cred_lim` | 0.040 | Removed: redundant |
   | `mths_since_recent_inq` | 0.040 | Selected |
-  | `loan_amnt` | 0.037 | Selected |
-  | `mo_sin_rcnt_rev_tl_op` | 0.033 | Selected |
-  | `percent_bc_gt_75` | 0.033 | Selected |
-  | `num_actv_rev_tl` | 0.032 | Selected |
-  | `num_rev_tl_bal_gt_0` | 0.031 | Selected |
-  | `annual_inc` | 0.031 | Selected |
+  | `loan_amnt` | 0.037 | Excluded: product parameter, used in underwriting policy |
+  | `mo_sin_rcnt_rev_tl_op` | 0.033 | Removed: redundant |
+  | `percent_bc_gt_75` | 0.033 | Removed: redundant |
+  | `num_actv_rev_tl` | 0.032 | Removed: redundant |
+  | `num_rev_tl_bal_gt_0` | 0.031 | Removed: redundant |
+  | `annual_inc` | 0.031 | Removed: redundant |
   | `mths_since_recent_bc` | 0.029 | Selected |
-  | `mort_acc` | 0.027 | Selected |
-  | `revol_util` | 0.022 | Selected |
+  | `mort_acc` | 0.027 | Removed: redundant |
+  | `revol_util` | 0.022 | Removed: redundant |
   | `home_ownership` | 0.021 | Selected |
   | `purpose` | 0.020 | Not selected |
   | `inq_last_6mths` | 0.018 | Not selected |
@@ -105,7 +113,7 @@ wordsforthewise/lending-club
   | `grade`, `sub_grade`, `int_rate`, `installment` | — | Not selected |
   | `total_pymnt`, `recoveries`, `hardship_*`, `settlement_*`, etc. | — | Not selected |
 
-  Final model: 21 selected features, out-of-time test Gini = **0.3579** (AUC 0.6789, KS 0.2554). With `term_months` included, the 22-feature version reached 0.3867.
+  Final model: 9 features, out-of-time test Gini = **0.3504** (AUC 0.6752, KS 0.2514).
 
 ## Benchmark: our scorecard vs. LendingClub's own risk assessment
 
@@ -116,27 +124,27 @@ Everything above was built without `grade`, `sub_grade`, or `int_rate` as model 
 | LC `grade` (A–G, ordinal) | 0.6818 | 0.3635 | 0.2726 |
 | LC `sub_grade` (A1–G5, ordinal) | 0.6912 | 0.3824 | 0.2761 |
 | LC `int_rate` (continuous) | 0.6912 | 0.3823 | 0.2776 |
-| Our scorecard (21 features, no term) | 0.6789 | 0.3579 | 0.2554 |
+| Our scorecard (9 features) | 0.6752 | 0.3504 | 0.2514 |
 
-**Our scorecard ranks slightly below LendingClub's `grade` and clearly below `sub_grade` and `int_rate` on this population.** The comparison is not like for like: LendingClub's grade and rate describe a specific loan, including its term, while our score describes the borrower only. An earlier version that included term reached a Gini of 0.3867, marginally ahead of all three on Gini and AUC, though not on KS. (Caveat: this is one test window, the 2016 vintage.)
+**Our scorecard ranks slightly below LendingClub's `grade` and clearly below `sub_grade` and `int_rate` on this population.** The comparison is not like for like: LendingClub's grade and rate describe a specific loan, including its term, while our score describes the borrower only. The original 22-feature version, which included term, reached a Gini of 0.3867, marginally ahead of all three on Gini and AUC, though not on KS. (Caveat: this is one test window, the 2016 vintage.)
 
 ## Challenger model: explainable LightGBM (`notebooks/challenger_lightgbm.ipynb`)
 
-The standard next question for any production scorecard: does a gradient-boosted model earn its extra complexity, and can it be made explainable enough to deploy? The challenger uses the **same 21 features and the same out-of-time design**, with hyperparameters tuned on a 2015 validation year only (2016+ untouched until final evaluation).
+The standard next question for any production scorecard: does a gradient-boosted model earn its extra complexity, and can it be made explainable enough to deploy? The challenger uses the **same 9 features and the same out-of-time design**, with hyperparameters tuned on a 2015 validation year only (2016+ untouched until final evaluation).
 
-**Monotonic constraints.** Every numeric feature is constrained to move risk in the direction credit logic says it should (e.g. higher DTI can never lower predicted risk). All 19 constraints were set from domain logic and then verified against the training data. The champion scorecard itself fails this test on four features (`mo_sin_rcnt_rev_tl_op`, `percent_bc_gt_75`, `num_actv_rev_tl` and, marginally, `revol_util` get reversed coefficient signs from correlated inputs); the monotonic challenger cannot, by construction.
+**Monotonic constraints.** Every numeric feature is constrained to move risk in the direction credit logic says it should (e.g. higher DTI can never lower predicted risk). All 8 constraints were set from domain logic and then verified against the training data. The champion scorecard now passes the same test: with redundant features removed, none of its coefficients is reversed.
 
-**Result: the challenger wins in every walk-forward year, and the gap widens over time.**
+**Result: the challenger ranks better in every walk-forward year, by a modest margin that widens over time.** The smaller feature set costs it more than the scorecard: with 21 features its Gini was 0.377, 0.387 and 0.400.
 
 | Test year | Champion Gini | Monotonic LightGBM Gini | Uplift | Profit uplift at 50% approval |
 |---|---|---|---|---|
-| 2016 | 0.3579 | **0.3772** | +0.019 | **+$6.7M** |
-| 2017 | 0.3592 | **0.3865** | +0.027 | **+$9.7M** |
-| 2018 | 0.3475 | **0.3996** | +0.052 | **+$6.1M** |
+| 2016 | 0.3504 | **0.3602** | +0.010 | **+$3.0M** |
+| 2017 | 0.3501 | **0.3626** | +0.013 | **+$3.0M** |
+| 2018 | 0.3320 | **0.3646** | +0.033 | **+$3.2M** |
 
-- **vs. LendingClub's own pricing:** on 2016 the challenger (0.377) beats LC's `grade` (0.364) and falls just short of its `int_rate` (0.382).
-- **Swap set (2016, 50% approval):** only 5.2% of applicants change decision. The applicants the challenger swaps in default at **19.5%** and made +$3.2M; those it swaps out default at **24.6%** and lost $3.5M.
-- **Cost of explainability:** monotonic constraints cost 0.008–0.015 Gini vs. an unconstrained LightGBM, which is a small price for guaranteed, defensible feature behaviour.
+- **vs. LendingClub's own pricing:** on 2016 the challenger (0.360) is just below LC's `grade` (0.364) and below its `int_rate` (0.382).
+- **Swap set (2016, 50% approval):** only 3.9% of applicants change decision. The applicants the challenger swaps in default at **19.9%** and made +$2.2M; those it swaps out default at **22.8%** and lost $0.8M.
+- **Cost of explainability:** monotonic constraints cost at most 0.010 Gini vs. an unconstrained LightGBM, which is a small price for guaranteed, defensible feature behaviour.
 - **SHAP + reason codes:** TreeSHAP contributions sum exactly to the model's log-odds; each declined applicant gets three plain-language adverse-action reasons (e.g. "Loan amount is high relative to income").
 - **Monitoring, and what PSI misses:** score PSI stays below 0.04 every year, a fully "stable" population, yet the default rate jumped from 18.4% to 23.3%. PSI tracks *who applies*, not *how they perform*, so outcome-based monitoring (early delinquency, predicted vs. actual PD) has to sit alongside it. `loan_to_income` PSI is trending up (0.014 → 0.088) and is the first input heading for the 0.10 watch threshold.
 
@@ -149,34 +157,34 @@ The walk-forward backtest showed that backward-looking cutoffs kept losing money
 
 **Macro data would not have helped.** Defaults rose while the economy improved: the quarterly default rate correlates −0.55 with unemployment and +0.49 with sentiment, the opposite of what macro forecasting assumes. Adding macro features changed out-of-time Gini by no more than about 0.003 and made the level drift slightly worse.
 
-**The early-warning signal would have.** It passed 1.5× expected by 2016Q3, and cut the 2017 PD calibration error from −34% to −2%.
+**The early-warning signal would have.** It reached about 1.5× expected in 2016Q3, and cut the 2017 PD calibration error from −33% to −1%.
 
 | Cutoff policy (2015–2017) | Approval | Approved 12-month default |
 |---|---|---|
-| Static | 71.8% | 2.09% |
-| Macro-aware | 72.8% | 2.12% |
-| **Early-warning, tighten-only** | 56.4% | **1.75%** (−34% defaults approved) |
-| Hindsight static at the same approval | 56.4% | 1.74% |
+| Static | 72.1% | 2.13% |
+| Macro-aware | 73.3% | 2.16% |
+| **Early-warning, tighten-only** | 56.3% | **1.80%** (−34% defaults approved) |
+| Hindsight static at the same approval | 56.3% | 1.78% |
 
 The trigger doesn't find better borrowers. It tells you how much to tighten, and when, without hindsight. For IFRS 9 this argues for putting early-vintage monitoring alongside macro scenario overlays, since the macro overlays miss lender- and segment-specific shifts such as LendingClub's 2016 funding crisis. Caveats: `bad12` is reconstructed from an end-of-data snapshot, the approval-volume trade-off isn't priced, and 2009–2017 contains no recession.
 
 ## Business applications (see `notebooks/scorecard.ipynb`, sections 8–10 and 16)
 
-- **Approval cutoffs.** Accepting every 2016 applicant would have realized a **$71.5M loss** (real historical cash flow). A score-based cutoff (score ≥ 528.5, 57.7% approval rate, 15.4% bad rate among approved) turns that into a **+$52.9M profit** — a **$124.3M swing**. That cutoff is picked with hindsight on 2016 itself; the walk-forward below is the honest version. The swing is achieved purely by applying the scorecard to the accept/decline line LendingClub already draws.
+- **Approval cutoffs.** Accepting every 2016 applicant would have realized a **$71.5M loss** (real historical cash flow). A score-based cutoff (score ≥ 531.0, 52.7% approval rate, 14.8% bad rate among approved) turns that into a **+$50.8M profit** — a **$122.3M swing**. That cutoff is picked with hindsight on 2016 itself; the walk-forward below is the honest version. The swing is achieved purely by applying the scorecard to the accept/decline line LendingClub already draws.
 
-  **Robustness check — applied unchanged to 2017 vintage loans** (never seen in training or in choosing the cutoff): the scorecard itself holds up — same cutoff produces a similar approval rate (63.6%) and bad rate (16.0%), and the swing vs. accept-all is even larger (+$139.0M vs. +$124.3M). But 2017 was a structurally worse vintage overall (accept-all loss more than doubled, to -$186.8M), so even with the cutoff applied, 2017 is still a **net loss** (-$47.8M) — not the clear profit 2016 showed. Takeaway: the cutoff is a genuine, transferable risk-ranking tool, but a fixed cutoff isn't guaranteed to hit breakeven in every future vintage — it should be re-validated as each new vintage matures, not deployed once and left alone.
+  **Robustness check — applied unchanged to 2017 vintage loans** (never seen in training or in choosing the cutoff): the scorecard itself holds up — same cutoff produces a similar approval rate (58.5%) and bad rate (15.3%), and the swing vs. accept-all is even larger (+$147.4M vs. +$122.3M). But 2017 was a structurally worse vintage overall (accept-all loss more than doubled, to -$186.8M), so even with the cutoff applied, 2017 is still a **net loss** (-$39.3M) — not the clear profit 2016 showed. Takeaway: the cutoff is a genuine, transferable risk-ranking tool, but a fixed cutoff isn't guaranteed to hit breakeven in every future vintage — it should be re-validated as each new vintage matures, not deployed once and left alone.
 
-  **Second forward test — re-optimize on 2017, apply to 2018.** 2017's harsh economics push the profit-maximizing cutoff much higher (score ≥ 560.8, only a 10.5% approval rate) than 2016's more lenient 528.5. Applied forward to 2018 — a much smaller, more right-censored sample (49,230 resolved loans, 15.2% bad rate vs. ~23% for 2016/2017, a clear immaturity artifact, not real improvement) — that conservative cutoff comes close to breakeven (-$0.69M) while the older 2016 cutoff loses considerably more on the same population (-$26.7M) despite approving ~5.6x more loans. Given the tiny, skewed 2018 sample this is **suggestive, not statistically conclusive** — but it's directionally consistent with the same lesson: re-calibrate the cutoff to current conditions rather than freezing it.
+  **Second forward test — re-optimize on 2017, apply to 2018.** 2017's harsh economics push the profit-maximizing cutoff much higher (score ≥ 559.4, only a 10.5% approval rate) than 2016's more lenient 531.0. Applied forward to 2018 — a much smaller, more right-censored sample (49,230 resolved loans, 15.2% bad rate vs. ~23% for 2016/2017, a clear immaturity artifact, not real improvement) — that conservative cutoff comes close to breakeven (-$0.88M) while the older 2016 cutoff loses considerably more on the same population (-$23.6M) despite approving ~5.3x more loans. Given the tiny, skewed 2018 sample this is **suggestive, not statistically conclusive** — but it's directionally consistent with the same lesson: re-calibrate the cutoff to current conditions rather than freezing it.
 
   **The definitive version — a proper walk-forward backtest (`notebooks/scorecard.ipynb`, Section 12).** The two checks above both had a subtle look-ahead problem: their cutoffs were chosen using the same year they were then evaluated on. Section 12 fixes this completely — for each year Y, both the scorecard *and* the cutoff are refit using only loans issued strictly before Y (an expanding window), then applied blind to year Y:
 
   | Test year | Trained on | Cutoff (backward-only) | Approval rate | Bad rate | Accept-all profit | Cutoff profit |
   |---|---|---|---|---|---|---|
-  | 2016 | 2007–2015 | 498.3 | 97.3% | 22.4% | -$71.5M | **-$44.6M** |
-  | 2017 | 2007–2016 | 503.9 | 94.5% | 21.3% | -$186.8M | **-$146.7M** |
-  | 2018 | 2007–2017 | 510.3 | 88.5% | 13.2% | -$76.9M | **-$52.2M** |
+  | 2016 | 2007–2015 | 503.6 | 94.8% | 21.8% | -$71.5M | **-$28.7M** |
+  | 2017 | 2007–2016 | 504.4 | 94.7% | 21.4% | -$186.8M | **-$149.3M** |
+  | 2018 | 2007–2017 | 510.7 | 88.8% | 13.3% | -$76.9M | **-$53.8M** |
 
-  Train AUC stays remarkably stable across all three refits (0.674 → 0.676 → 0.675) — the scorecard's underlying relationships aren't drifting. But **every year, the honestly-blind cutoff still loses money**, just less than accept-all. A cutoff picked purely from blended historical experience is far more lenient (498–510) than one picked with hindsight on the specific bad year ahead (529–561) — it can't know in advance that conditions are about to worsen. This is likely a mix of a real credit-cycle deterioration in LendingClub's 2015–2018 vintages and the right-censoring selection bias described elsewhere in this README. **The honest conclusion: a purely backward-optimized cutoff is not sufficient during a deteriorating cycle — production use needs a deliberate safety margin beyond the historical optimum, plus leading indicators, not trailing data alone.**
+  Train AUC stays remarkably stable across all three refits (0.670 → 0.672 → 0.671) — the scorecard's underlying relationships aren't drifting. But **every year, the honestly-blind cutoff still loses money**, just less than accept-all. A cutoff picked purely from blended historical experience is far more lenient (504–511) than one picked with hindsight on the specific bad year ahead (531–559) — it can't know in advance that conditions are about to worsen. This is likely a mix of a real credit-cycle deterioration in LendingClub's 2015–2018 vintages and the right-censoring selection bias described elsewhere in this README. **The honest conclusion: a purely backward-optimized cutoff is not sufficient during a deteriorating cycle — production use needs a deliberate safety margin beyond the historical optimum, plus leading indicators, not trailing data alone.**
 
   **This deterioration is documented history, not a data artifact.** In May 2016, LendingClub's founder/CEO Renaud Laplanche and three other executives were forced out after the board found loans sold with falsified origination dates and other governance failures — the stock fell 35% in a day, market cap fell from $8.5B to ~$1.6B, and the shock spread industry-wide (rival Prosper cut 170 jobs). LendingClub tightened underwriting in response (max DTI cut from 40% to 35% in June 2016), and vintage performance did improve quarter-over-quarter after that. But per LendingClub's own SEC filings, loan fair value kept declining through mid-2017 due to *both* rising investor-required yields *and* rising expected credit losses — a classic post-crisis pattern that matches this notebook's own finding that 2017 was worse than 2016 in dollar terms. Sources: [CNBC](https://www.cnbc.com/2016/05/10/lendingclub-founders-abrupt-departure-tarnishes-emerging-industry.html), [TechCrunch](https://techcrunch.com/2016/05/09/lending-club-shares-are-crashing-after-its-ceo-resigns), [SEC 10-Q Q3 2017](https://www.sec.gov/Archives/edgar/data/0001409970/000140997017001382/q31710q.htm), [SEC 8-K June 2016](https://www.sec.gov/Archives/edgar/data/0001409970/000140997016002239/form8-kon6716interestrate.htm), [SEC 10-K FY2018](https://www.sec.gov/Archives/edgar/data/1409970/000140997019000222/a201810-k.htm).
 
@@ -186,33 +194,35 @@ The trigger doesn't find better borrowers. It tells you how much to tighten, and
 
   | Test year | Profit-max (Sec. 12) | Historical breakeven (Sec. 13) | **Policy 15% target (Sec. 14)** |
   |---|---|---|---|
-  | 2016 | -$44.6M | -$71.5M | **+$26.2M** |
-  | 2017 | -$146.7M | -$186.8M | **-$82.6M** |
-  | 2018 | -$52.2M | -$76.9M | **-$37.3M** |
+  | 2016 | -$28.7M | -$71.5M | **+$24.6M** |
+  | 2017 | -$149.3M | -$186.8M | **-$84.8M** |
+  | 2018 | -$53.8M | -$76.9M | **-$38.5M** |
 
   2016 is the standout: of these three methods, it's the *only* one that turns a genuine profit on a truly blind forward year, not just a smaller loss. The reason it wins: it sidesteps both prior methods' failure modes at once — profit-maximization under-tightens by chasing a noisy historical dollar optimum, and breakeven under-tightens by stopping the instant it crosses zero; a fixed, deliberately conservative ceiling has neither weakness. Caveat: 15% was chosen informally here (clearly below every window's accept-all rate) with the benefit of already knowing these were tough years — a real deployment would stress-test several candidate targets against multiple historical windows first, rather than validating one number after the fact.
 
-  **Was 15% cherry-picked? A sensitivity sweep (Section 15) says no — if anything it was too lenient.** Swept fixed bad-rate targets from 3% to 22% across all three years. Every target from 8% to 12% beats 15% in all three years (2016 peaks at 12%: +$53.0M; 2017 peaks much tighter, around 6-7%: +$2.7M; 2018 only reaches breakeven at the strictest points tested, 3-4%). There's no single universally-optimal target — each year peaks at a different point. But the broader claim holds up well: **every target from 3% to 15% beats Section 12's profit-maximizing cutoff in all three years simultaneously** — a wide, 12-point-wide band with a fully consistent pattern. Only at 18%+ does the advantage disappear (18% loses to Section 12 in every year; 20%/22% collapse to the same "approve everyone" result as Section 13). **The sturdier conclusion: it's not that 15% specifically is right — any reasonably conservative fixed ceiling in roughly the 3-15% range reliably beats optimizing directly on historical profit or breakeven.**
-- **Risk-based pricing.** Splitting each LendingClub grade into thirds by our score reveals default-rate gaps of up to 20 points that LC's actual rate charged barely reflects — e.g. within grade C, the worst third defaults at 33.0% vs. 19.3% for the best third, while the rate charged differs by well under half a point. The worst third of grades C–G is a **net loss** historically, even at rates up to 28.8%.
-- **Loan-amount / exposure guidance.** Loan size amplifies whatever the score predicts: for the worst-scoring fifth of applicants, losses grow from -$679/loan (small) to -$3,024/loan (large); for the best-scoring fifth, profit grows from +$197/loan to +$1,004/loan. Exposure limits should scale with score, not just the approve/decline line.
+  **Was 15% cherry-picked? A sensitivity sweep (Section 15) says no — if anything it was too lenient.** Swept fixed bad-rate targets from 3% to 22% across all three years. Every target from 8% to 12% beats 15% in all three years (2016 peaks at 12%: +$50.0M; 2017 peaks much tighter, around 6-7%: +$1.9M; 2018 never quite breaks even, coming closest at 3-4%). There's no single universally-optimal target — each year peaks at a different point. But the broader claim holds up well: **every target from 3% to 15% beats Section 12's profit-maximizing cutoff in all three years simultaneously** — a wide, 12-point-wide band with a fully consistent pattern. Only at 18%+ does the advantage disappear (18% loses to Section 12 in every year; 20%/22% collapse to the same "approve everyone" result as Section 13). **The sturdier conclusion: it's not that 15% specifically is right — any reasonably conservative fixed ceiling in roughly the 3-15% range reliably beats optimizing directly on historical profit or breakeven.**
+- **Risk-based pricing.** Splitting each LendingClub grade into thirds by our score reveals default-rate gaps of up to 19 points that LC's actual rate charged barely reflects — e.g. within grade C, the worst third defaults at 33.0% vs. 19.8% for the best third, while the rate charged differs by well under half a point. The worst third of grades C–G is a **net loss** historically, even at rates up to 28.8%.
+- **Loan-amount / exposure guidance.** Loan size amplifies whatever the score predicts: for the worst-scoring fifth of applicants, losses grow from -$637/loan (small) to -$2,865/loan (large); for the best-scoring fifth, profit grows from +$193/loan to +$955/loan. Exposure limits should scale with score, not just the approve/decline line.
 
 ### Term-specific cutoffs
 
-Loan term is an underwriting lever here (Section 16). PD is calibrated separately for 36- and 60-month loans, and policy sets one maximum PD for both. The same cap gives a score cutoff 23 to 27 points higher for 60-month loans. The cap is set on past data so the approved book meets a target bad rate, then applied blind:
+Loan term is an underwriting lever here (Section 16). PD is calibrated separately for 36- and 60-month loans, and policy sets one maximum PD for both. The same cap gives a score cutoff 24 to 28 points higher for 60-month loans. The cap is set on past data so the approved book meets a target bad rate, then applied blind:
 
 | Target | Test year | Approval | PD cap by term | Single cutoff, same approval |
 |---|---|---|---|---|
-| 10% | 2016 | 48.9% | **+$60.0M** | +$52.4M |
-| 10% | 2017 | 44.4% | **-$8.7M** | -$17.0M |
-| 10% | 2018 | 44.4% | **-$8.1M** | -$11.5M |
-| 12% | 2016 | 68.0% | **+$62.8M** | +$46.6M |
-| 12% | 2017 | 61.0% | **-$28.7M** | -$41.2M |
-| 12% | 2018 | 59.3% | **-$15.8M** | -$20.8M |
-| 15% | 2016 | 88.8% | **+$23.4M** | +$3.3M |
-| 15% | 2017 | 82.5% | **-$83.5M** | -$94.4M |
-| 15% | 2018 | 79.1% | **-$36.3M** | -$39.0M |
+| 10% | 2016 | 50.1% | **+$59.8M** | +$50.6M |
+| 10% | 2017 | 44.7% | **-$10.0M** | -$20.3M |
+| 10% | 2018 | 43.9% | **-$8.6M** | -$12.9M |
+| 12% | 2016 | 68.2% | **+$61.6M** | +$43.7M |
+| 12% | 2017 | 61.1% | **-$30.6M** | -$44.7M |
+| 12% | 2018 | 59.2% | **-$17.0M** | -$22.3M |
+| 15% | 2016 | 88.4% | **+$23.6M** | +$2.7M |
+| 15% | 2017 | 82.4% | **-$84.9M** | -$97.8M |
+| 15% | 2018 | 79.1% | **-$37.1M** | -$40.9M |
 
-The PD cap by term does better in all nine tests at the same approval rate. Against a single cutoff at the same *target*, it approves more loans every time and earns more at 10% and 12%, but at 15% it is slightly behind in 2016 and 2017. PD by term also corrects most of the 60-month gap: for 2016 the score alone implies 22% default, PD by term 32%, actual 36%.
+The PD cap by term does better in all nine tests at the same approval rate. Against a single cutoff at the same *target*, it approves more loans every time and earns more at 10% and 12%, but at 15% it is slightly behind in 2016 and level in 2017. PD by term also corrects most of the 60-month gap: for 2016 the score alone implies 22% default, PD by term 32%, actual 36%.
+
+Two other inputs were tested in the PD and left out. Loan amount came out with a reversed sign and lowered profit in all three years, so it is used for loan limits instead. Verification status changed profit by less than $1M a year, so it is better used as a proof-of-income rule.
 
 Caveats: the cutoffs are blind but the design was chosen after seeing these years; results use resolved loans only, which makes recent 60-month results the least reliable; and moving a declined 60-month applicant to a 36-month loan is not modelled.
 
