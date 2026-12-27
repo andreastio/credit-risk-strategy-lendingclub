@@ -261,6 +261,8 @@ Caveats: the design was chosen after seeing these years; results use resolved lo
 
 **NPV with a risk cap picked better loans in 2013 and 2014, and worse ones once defaults rose.** The last column removes the effect of simply lending less. In 2013 the cap rejected nobody, so that gain is NPV alone. NPV favours high-priced loans, and from 2015 those defaulted more than past data implied. The combined rule has the same signs at 4% and 6%. NPV therefore suits minimum pricing and declining underpriced loans, with the risk cap kept as the main control.
 
+**Calibrating NPV to recent loans did not fix this (Section 8).** Scaling default and payoff rates by term and price band, using the latest 12 observable months, made expected NPV slightly less accurate in 2014 and 2015, when recent loans still looked good. It closed only a small part of the gap in 2016–2018. The factors are more useful for monitoring which price bands are drifting.
+
 Caveats: 2016–2018 cover finished loans only; payment timing is estimated from totals and last payment dates; the combined rule was designed after an exploratory test on these years; recovery amounts are final totals because the data has no recovery dates.
 
 Full detail, caveats, and recommendations are in the [business report](https://claude.ai/artifact/AHNNSnJkcNLyyvvoyozjZL) linked at the top.
